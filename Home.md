@@ -11,9 +11,9 @@ aws configure
 
 [Result]
 
-AWS Access Key ID [VotreID]:
-AWS Secret Access Key [VotreClé]:
-Default region name [VotreRegion]:
+AWS Access Key ID [None]:
+AWS Secret Access Key [None]:
+Default region name [None]:
 Default output format [None]:
 ```
 
@@ -26,29 +26,42 @@ Pour créer un VPC il faut d'abord avoir initialisé AWS
 ```csharp
 [Query]
 
-aws ec2 create-vpc --cidr-block AdresseIPVoulue/MasqueDeSousReseauVoulu
+aws ec2 create-vpc --cidr-block 108.0.0.0/24
 
 [Result]
 
 {
-    "Vpc": {
-        "CidrBlock": "AdresseIPVoulue/MasqueDeSousReseauVoulu",
-        "DhcpOptionsId": "dopt-098d6841ddf6d32fe",
-        "State": "pending",
-        "VpcId": "vpc-02976f7088fc00e68",
-        "OwnerId": "VotreId",
-        "InstanceTenancy": "default",
-        "Ipv6CidrBlockAssociationSet": [],
-        "CidrBlockAssociationSet": [
-            {
-                "AssociationId": "vpc-cidr-assoc-02045f79b8dbbbaa7",
-                "CidrBlock": "AdresseIPVoulue/MasqueDeSousReseauVoulu",
-                "CidrBlockState": {
-                    "State": "associated"
+    "Vpcs": [
+        {
+            "CidrBlock": "108.0.0.0/24",
+            "DhcpOptionsId": "dopt-098d6841ddf6d32fe",
+            "State": "available",
+            "VpcId": "vpc-02976f7088fc00e68",
+            "OwnerId": "709024702237",
+            "InstanceTenancy": "default",
+            "CidrBlockAssociationSet": [
+                {
+                    "AssociationId": "vpc-cidr-assoc-02045f79b8dbbbaa7",
+                    "CidrBlock": "108.0.0.0/24",
+                    "CidrBlockState": {
+                        "State": "associated"
+                    }
                 }
-            }
-        ],
-        "IsDefault": false
-    }
+            ],
+            "IsDefault": false
+        }
+    ]
 }
 ```
+
+# Créer un VPC via Internet
+
+1. Se connecter à son compte AWS en cliquant [ici](https://aws.amazon.com/fr/cli/)
+
+2. Rechercher "VPC" et cliquer sur "Vos VPC"
+
+![image1](./Images/ResearchVPC.png)
+
+3. Cliquer sur "Créer un VPC"
+
+4. 
