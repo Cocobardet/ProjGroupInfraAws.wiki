@@ -56,7 +56,7 @@ aws ec2 create-vpc --cidr-block 108.0.0.0/24
 
 # Créer un VPC via Internet
 
-1. Se connecter à son compte AWS en cliquant [ici](https://aws.amazon.com/fr/cli/)
+1. Se connecter à son compte AWS en cliquant [ici](https://aws.amazon.com/fr/?nc2=h_lg)
 
 2. Rechercher "VPC" et cliquer sur "Vos VPC"
 
