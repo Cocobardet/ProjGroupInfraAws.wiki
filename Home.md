@@ -55,24 +55,6 @@ aws ec2 create-vpc --cidr-block 108.0.0.0/24
 ```
 
 2. Vérifier que votre VPC a été créé
-```csharp
-[Query]
-
-aws configure
-
-[Result]
-
-AWS Access Key ID [None]:
-AWS Secret Access Key [None]:
-Default region name [None]:
-Default output format [None]:
-```
-
-# Créer un VPC en ligne de commandes
-
-Pour créer un VPC il faut d'abord avoir initialisé AWS
-
-1. Créer un VPC 
 
 ```csharp
 [Query]
