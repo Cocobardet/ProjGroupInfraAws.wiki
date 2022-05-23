@@ -62,6 +62,6 @@ aws ec2 create-vpc --cidr-block 108.0.0.0/24
 
 ![image1](./Images/ResearchVPC.png)
 
-3. Cliquer sur "Créer un VPC"
+3. Entrer une plage d'adresses IPV4 avec son masque de sous-réseau et cliquer sur "créer un VPC"
 
-4. 
+![image2](./Images/CreateVPC.png)
