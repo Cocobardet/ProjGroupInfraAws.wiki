@@ -225,3 +225,59 @@ aws ec2 describe-subnets
             }
         }
 ```
+# Créer et attacher une internet gateway au VPC
+1. Créer une internet gateway
+
+```csharp
+[Query]
+
+aws ec2 create-internet-gateway
+
+[Result]
+
+{
+    "InternetGateway": {
+        "Attachments": [],
+        "InternetGatewayId": "igw-0aad8dff8d31a5281",
+        "OwnerId": "709024702237",
+        "Tags": []
+    }
+}
+```
+2. Attacher l'internet gateway au VPC
+```csharp
+[Query]
+
+aws ec2 attach-internet-gateway --internet-gateway-id igw-0aad8dff8d31a5281 --vpc-id vpc-02976f7088fc00e68
+
+[Result]
+
+{
+
+}
+```
+3. Vérifier que votre internet gateway est bien attachée au VPC
+
+```csharp
+[Query]
+
+aws ec2 describe-internet-gateways
+
+[Result]
+
+{
+    "InternetGateways": [
+        {
+            "Attachments": [
+                {
+                    "State": "available",
+                    "VpcId": "vpc-02976f7088fc00e68"
+                }
+            ],
+            "InternetGatewayId": "igw-0aad8dff8d31a5281",
+            "OwnerId": "709024702237",
+            "Tags": []
+        }
+    ]
+}
+```
