@@ -281,3 +281,34 @@ aws ec2 describe-internet-gateways
     ]
 }
 ```
+
+# Créer une route table
+
+1.Créer une route table
+
+```csharp
+[Query]
+
+aws ec2 create-route-table --vpc-id vpc-02976f7088fc00e68
+
+[Result]
+
+{
+    "RouteTable": {
+        "Associations": [],
+        "PropagatingVgws": [],
+        "RouteTableId": "rtb-035bce258250b4fc3",
+        "Routes": [
+            {
+                "DestinationCidrBlock": "108.0.0.0/24",
+                "GatewayId": "local",
+                "Origin": "CreateRouteTable",
+                "State": "active"
+            }
+        ],
+        "Tags": [],
+        "VpcId": "vpc-02976f7088fc00e68",
+        "OwnerId": "709024702237"
+    }
+}
+```
