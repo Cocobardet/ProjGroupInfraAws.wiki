@@ -406,3 +406,147 @@ aws ec2 authorize-security-group-ingress --group-id sg-00f01cd12f2797045 --proto
     ]
 }
 ```
+# Créer une instance
+
+1. Créer une clé
+
+```csharp
+[Query]
+
+aws ec2 create-key-pair --key-name NAT2.0
+
+[Result]
+
+{
+    "KeyFingerprint": "e9:b9:71:e5:72:47:08:5e:ba:75:8b:7e:08:5f:44:5d:8f:64:25:f4",
+    "KeyMaterial": "-----BEGIN RSA PRIVATE KEY-----\nMIIEpQIBAAKCAQEA3QUga1EXmj5hLqOipvZcoO6/dXTsRD5Q39zQMaX2E3h4e7iN\n14VtzK9lAzT93IchsyMrTXqFvzPlhp9ouR1Ha3A6dNZL6nL6xicW2ZzsfPc6aHA7\nykx0h2tBI/oJZxnXKTQw2442hSis6REWebEDgsRK6uLOgEgUPlv0OGwE2VSKnTHO\nYhLpYbo+SDFv7i6Urco8CYCGib0PqfQwfy8lGaFsvgFapnO34bEeglVC+t+CKn7u\na/JNrnJQ+eVCp2A5G25QeL3ZVtiJyjdSxgInSVG549CCjHR/iugVmEEbLbKt5sW9\n8aXN+xsFspsQKw4U7b0DWl96T3GC/7pT5oDeLwIDAQABAoIBAQCC7bGJwU0RE1jw\njwEglRrEPwpuIyh/OMciBiXS83R1jk0ZRXfJL4Ke2VwmbTLhe6+L9g6F5EnsvWp/\nuFkKJ/0R+Ta31ea86QYDck6H9Pzm/nG8Qpg4u9fgDLpW/JyrVdRu1TsIJRPJCBJ+\nMqA00Ja61VtoD5myxoAvfLuM3Ph2YROBC3H1r7Osexn6jg/SX74wqBOU/O2VPxcL\nRq3Wvxca4tbvZhg287SJz4dgDZEyZEo7+eNi7hJZCw4Fii1m4R725GOrCkS0bRAT\njLrH6a40iwnPHlvtbtPsguOVC3GGFigU9K1PDokVJ5Aqkq+xVkFQP5awIMs1j/Qh\nTwwjSJGBAoGBAPcf2rrFJOvoLMNyA3VScysx1W8hsy4BcVDjruHeIYx0UsQImy0D\ny42TX7bGhMfaYHY/YgAUANGF6zuxVrbykWFpYrr+1EJuyMAoMQrZFsA+XtaWxf9J\ncuOoGpGG2cekkiDle2WDecJaWb0mOX3n5HUiCkA5TkwcZIlag/7WK5DBAoGBAOT1\nQm5A8EagtaC6ayElxjxYbrWRm7PEKJw9OOV8COHs4sTIzh9b50sTKZo4ZVAqx53G\nzjPYhhsiDLehj8yJ1MxJqNCYb8eXnAUAYullVH9TvRkbcI4XK7j/EOgAPTudmN1F\n/sT/B9zxu2Y/ObILoMYmXDj8coGQvNH3pJ1OSTrvAoGAInMeWssAyqIjG1vZf5Fu\n3Kalykg4YkFxOoWC65m7s4jDwPAyMaRFzAavYRtrhzC6IcHUN46STqMMl9Ww8O//\ntESsrsS3cktfUOpJa+m3cjU/o0qBb4Udrv7QNVlHIr2eYVecTBp37tAJkoSxnwuk\nnW+RXkKe151dpognvm68xAECgYEA3eaqPKspdHo7rgwe2iB/MWtP2R/HNQIvjcV0\nSE3fWf+5hJlN1GzBDS0ETBjOcFUV5F+S6AK5bsCgbLTj5ovLNzdIquqio2HX760B\nME1qCIGDKztB6iSg1oo2u3PH5OiICCTXl9vIpiWOx7kNVPcaGhGBniVlYReDOUh3\nPZJrPPcCgYEAr6PIIndPBGh1JyJ7WeAAaQtDPFXMfk7WqYEzu1UJpBGdjOIVQ4E4\n3WG3J/jcHFo4dX6GSADQb2KgxQ4jM+s9V5UeaB0wJn1lFXqchT8P47MjpIGKTSwH\nE92D6GAU9wYOpYSVbpw7+mPKvxhAlDMAv9y8CvIpzorEwwMIf6yErxg=\n-----END RSA PRIVATE KEY-----",
+    "KeyName": "NAT2.0",
+    "KeyPairId": "key-0741ae9b7990649c1"
+}
+```
+
+2. Créer une instance
+
+```csharp
+[Query]
+
+aws ec2 run-instances --image-id ami-001e4628006fd3582 --count 1 --instance-type t2.micro --key-name NAT2.0 --security-group-ids sg-00f01cd12f2797045 --subnet-id subnet-07c3fa54dccc8aebc
+
+[Result]
+
+{
+    "Groups": [],
+    "Instances": [
+        {
+            "AmiLaunchIndex": 0,
+            "ImageId": "ami-001e4628006fd3582",
+            "InstanceId": "i-02361fbd133e1f2e7",
+            "InstanceType": "t2.micro",
+            "KeyName": "NAT2.0",
+            "LaunchTime": "2022-06-09T14:22:09+00:00",
+            "Monitoring": {
+                "State": "disabled"
+            },
+            "Placement": {
+                "AvailabilityZone": "us-east-2b",
+                "GroupName": "",
+                "Tenancy": "default"
+            },
+            "PrivateDnsName": "ip-108-0-0-120.us-east-2.compute.internal",
+            "PrivateIpAddress": "108.0.0.120",
+            "ProductCodes": [],
+            "PublicDnsName": "",
+            "State": {
+                "Code": 0,
+                "Name": "pending"
+            },
+            "StateTransitionReason": "",
+            "SubnetId": "subnet-07c3fa54dccc8aebc",
+            "VpcId": "vpc-02976f7088fc00e68",
+            "Architecture": "x86_64",
+            "BlockDeviceMappings": [],
+            "ClientToken": "9a7e773b-bfae-45e3-9c2f-e68b324095f2",
+            "EbsOptimized": false,
+            "EnaSupport": true,
+            "Hypervisor": "xen",
+            "NetworkInterfaces": [
+                {
+                    "Attachment": {
+                        "AttachTime": "2022-06-09T14:22:09+00:00",
+                        "AttachmentId": "eni-attach-0b463d3d44ce5be8b",
+                        "DeleteOnTermination": true,
+                        "DeviceIndex": 0,
+                        "Status": "attaching",
+                        "NetworkCardIndex": 0
+                    },
+                    "Description": "",
+                    "Groups": [
+                        {
+                            "GroupName": "NATSG",
+                            "GroupId": "sg-00f01cd12f2797045"
+                        }
+                    ],
+                    "Ipv6Addresses": [],
+                    "MacAddress": "06:6f:93:6f:d8:74",
+                    "NetworkInterfaceId": "eni-017ff5cc27adcb0f4",
+                    "OwnerId": "709024702237",
+                    "PrivateIpAddress": "108.0.0.120",
+                    "PrivateIpAddresses": [
+                        {
+                            "Primary": true,
+                            "PrivateIpAddress": "108.0.0.120"
+                        }
+                    ],
+                    "SourceDestCheck": true,
+                    "Status": "in-use",
+                    "SubnetId": "subnet-07c3fa54dccc8aebc",
+                    "VpcId": "vpc-02976f7088fc00e68",
+                    "InterfaceType": "interface"
+                }
+            ],
+            "RootDeviceName": "/dev/xvda",
+            "RootDeviceType": "ebs",
+            "SecurityGroups": [
+                {
+                    "GroupName": "NATSG",
+                    "GroupId": "sg-00f01cd12f2797045"
+                }
+            ],
+            "SourceDestCheck": true,
+            "StateReason": {
+                "Code": "pending",
+                "Message": "pending"
+            },
+            "VirtualizationType": "hvm",
+            "CpuOptions": {
+                "CoreCount": 1,
+                "ThreadsPerCore": 1
+            },
+            "CapacityReservationSpecification": {
+                "CapacityReservationPreference": "open"
+            },
+            "MetadataOptions": {
+                "State": "pending",
+                "HttpTokens": "optional",
+                "HttpPutResponseHopLimit": 1,
+                "HttpEndpoint": "enabled",
+                "HttpProtocolIpv6": "disabled",
+                "InstanceMetadataTags": "disabled"
+            },
+            "EnclaveOptions": {
+                "Enabled": false
+            },
+            "PrivateDnsNameOptions": {
+                "HostnameType": "ip-name",
+                "EnableResourceNameDnsARecord": false,
+                "EnableResourceNameDnsAAAARecord": false
+            },
+            "MaintenanceOptions": {
+                "AutoRecovery": "default"
+            }
+        }
+    ],
+    "OwnerId": "709024702237",
+    "ReservationId": "r-0f9b9c4a2c1903cd4"
+}
+```
