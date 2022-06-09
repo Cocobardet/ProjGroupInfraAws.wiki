@@ -550,3 +550,36 @@ aws ec2 run-instances --image-id ami-001e4628006fd3582 --count 1 --instance-type
     "ReservationId": "r-0f9b9c4a2c1903cd4"
 }
 ```
+
+# Créer une adresse IP élastique
+
+1. Créer une adresse IP élastique
+
+```csharp
+[Query]
+
+aws ec2 allocate-address
+
+[Result]
+
+{
+    "PublicIp": "52.14.153.1",
+    "AllocationId": "eipalloc-05e634cb95edd4f18",
+    "PublicIpv4Pool": "amazon",
+    "NetworkBorderGroup": "us-east-2",
+    "Domain": "vpc"
+}
+```
+2. Associer l'adresse IP élastique à la NAT
+
+```csharp
+[Query]
+
+aws ec2 associate-address --instance-id i-02361fbd133e1f2e7 --allocation-id eipalloc-05e634cb95edd4f18
+
+[Result]
+
+{
+    "AssociationId": "eipassoc-0d49e52004a8c10a1"
+}
+```
