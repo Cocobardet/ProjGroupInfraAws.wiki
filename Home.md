@@ -312,3 +312,97 @@ aws ec2 create-route-table --vpc-id vpc-02976f7088fc00e68
     }
 }
 ```
+# Création et gestion d'un groupe de sécurité
+
+1. Créer un groupe de sécurité
+
+```csharp
+[Query]
+
+aws ec2 create-security-group --group-name NATSG --description "My security group" --vpc-id vpc-02976f7088fc00e68
+
+[Result]
+
+{
+    "GroupId": "sg-00f01cd12f2797045"
+}
+```
+
+2. Créer des règles de connexions entrantes
+
+2.1 En SSH (cidr IP du CPNV)
+
+```csharp
+[Query]
+
+aws ec2 authorize-security-group-ingress --group-id sg-00f01cd12f2797045 --protocol tcp --port 22 --cidr 193.5.240.9/32
+
+[Result]
+
+{
+    "Return": true,
+    "SecurityGroupRules": [
+        {
+            "SecurityGroupRuleId": "sgr-021e930a1487d6b72",
+            "GroupId": "sg-00f01cd12f2797045",
+            "GroupOwnerId": "709024702237",
+            "IsEgress": false,
+            "IpProtocol": "tcp",
+            "FromPort": 22,
+            "ToPort": 22,
+            "CidrIpv4": "193.5.240.9/32"
+        }
+    ]
+}
+```
+2.2 En HTTP
+
+```csharp
+[Query]
+
+aws ec2 authorize-security-group-ingress --group-id sg-00f01cd12f2797045 --protocol tcp --port 80 --cidr 108.0.0.0/24
+
+[Result]
+
+{
+    "Return": true,
+    "SecurityGroupRules": [
+        {
+            "SecurityGroupRuleId": "sgr-050993e9bf5c99dc2",
+            "GroupId": "sg-00f01cd12f2797045",
+            "GroupOwnerId": "709024702237",
+            "IsEgress": false,
+            "IpProtocol": "tcp",
+            "FromPort": 80,
+            "ToPort": 80,
+            "CidrIpv4": "108.0.0.0/24"
+        }
+    ]
+}
+```
+
+2.3 En HTTPS
+
+```csharp
+[Query]
+
+aws ec2 authorize-security-group-ingress --group-id sg-00f01cd12f2797045 --protocol tcp --port 443 --cidr 108.0.0.0/24
+
+[Result]
+
+{
+    "Return": true,
+    "SecurityGroupRules": [
+        {
+            "SecurityGroupRuleId": "sgr-0d0f0a1669094b55c",
+            "GroupId": "sg-00f01cd12f2797045",
+            "GroupOwnerId": "709024702237",
+            "IsEgress": false,
+            "IpProtocol": "tcp",
+            "FromPort": 443,
+            "ToPort": 443,
+            "CidrIpv4": "108.0.0.0/24"
+        }
+    ]
+}
+```
