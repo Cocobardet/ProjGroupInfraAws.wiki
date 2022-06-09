@@ -551,7 +551,7 @@ aws ec2 run-instances --image-id ami-001e4628006fd3582 --count 1 --instance-type
 }
 ```
 
-# Créer une adresse IP élastique
+# Créer et associer une adresse IP élastique
 
 1. Créer une adresse IP élastique
 
